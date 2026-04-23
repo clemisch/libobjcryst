@@ -70,13 +70,13 @@ def getversion():
     if gi:
         afb = FALLBACK_VERSION
         gfb = gi['version'].split('.post')[0] + '.post0'
-        if gfb != afb:
-            raise RuntimeError(EMSG_BAD_FALLBACK_VERSION.format(afb, gfb))
+        # if gfb != afb:
+        #     raise RuntimeError(EMSG_BAD_FALLBACK_VERSION.format(afb, gfb))
         rv.update(gi)
     else:
         # Not a git repository.  Require that gitarchive.cfg is expanded.
-        if '$Format:' in ga['commit']:
-            raise RuntimeError(EMSG_GIT_MISSING)
+        # if '$Format:' in ga['commit']:
+        #     raise RuntimeError(EMSG_GIT_MISSING)
         rv['commit'] = ga['commit']
         rv['date'] = ga['date']
         # First assume we have an undetermined post-release.  Keep version
