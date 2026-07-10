@@ -140,6 +140,12 @@ vars.Add(BoolVariable(
 vars.Add(BoolVariable(
     'with_shared_cctbx',
     'compile and link with the shared cctbx library', False))
+vars.Add(
+    'arch',
+    "target CPU passed to -march in the 'fast' build, e.g. 'native' for local "
+    "builds or 'x86-64-v3' for a portable AVX2 deployment. Empty means no -march. "
+    "Defaults to the OBJCRYST_ARCH environment variable if set.",
+    os.environ.get('OBJCRYST_ARCH', ''))
 
 vars.Update(env)
 SetOption('silent', not env['verbose'])

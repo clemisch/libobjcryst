@@ -54,7 +54,9 @@ else:
             env.PrependUnique(CCFLAGS=['-Wall'])
         elif env['warnings'] == 'none':
             env.PrependUnique(CCFLAGS=['-w'])
-        fast_optimflags = ['-ffast-math', '-march=native']
+        fast_optimflags = ['-ffast-math']
+        if env.get('arch'):
+            fast_optimflags.append('-march=' + env['arch'])
 
     # Configure build variants
     if env['build'] == 'debug':
